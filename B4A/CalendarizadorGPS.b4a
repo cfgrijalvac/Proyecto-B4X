@@ -1,0 +1,162 @@
+﻿Build1=Default,b4a.example
+File1=MainPage.bal
+FileGroup1=Default Group
+Group=Default Group
+Library1=accessibility
+Library10=b4xpages
+Library11=b4xpreferencesdialog
+Library12=b4xtable
+Library13=b4xturtle
+Library14=bctextengine
+Library15=bctoast
+Library16=bitmapcreator
+Library17=ble2
+Library18=byteconverter
+Library19=camera
+Library2=administrator
+Library20=camera2
+Library21=contentresolver
+Library22=core
+Library23=dateutils
+Library24=designerutils
+Library25=exoplayer
+Library26=fileprovider
+Library27=firebaseadmob2
+Library28=firebaseanalytics
+Library29=firebaseauth
+Library3=animation
+Library30=firebasenotifications
+Library31=firebasestorage
+Library32=gameview
+Library33=gestures
+Library34=googleplaybilling
+Library35=gps
+Library36=ime
+Library37=javaobject
+Library38=json
+Library39=keyvaluestore
+Library4=appcompat
+Library40=keyvaluestore2
+Library41=livewallpaper
+Library42=mediachooser
+Library43=nb6
+Library44=network
+Library45=nfc
+Library46=okhttp
+Library47=okhttputils2
+Library48=phone
+Library49=preferenceactivity
+Library5=audio
+Library50=preoptimizedclv
+Library51=randomaccessfile
+Library52=reflection
+Library53=runtimepermissions
+Library54=serial
+Library55=simplemediamanager
+Library56=sip
+Library57=sql
+Library58=stringutils
+Library59=tabstripviewpager
+Library6=b4xcollections
+Library60=tts
+Library61=usb
+Library62=viewsex
+Library63=x2
+Library64=xcustomlistview
+Library65=xml2map
+Library66=xmlbuilder
+Library67=xmlsax
+Library68=xui
+Library69=xui views
+Library7=b4xdrawer
+Library70=xui2d
+Library71=fusedlocationprovider
+Library8=b4xencryption
+Library9=b4xformatter
+ManifestCode='This code will be applied to the manifest file during compilation.~\n~AddManifestText(~\n~<uses-sdk android:minSdkVersion="21" android:targetSdkVersion="33"/>~\n~<supports-screens android:largeScreens="true" ~\n~    android:normalScreens="true" ~\n~    android:smallScreens="true" ~\n~    android:anyDensity="true"/>)~\n~~\n~' Permisos~\n~AddPermission(android.permission.ACCESS_FINE_LOCATION)~\n~AddPermission(android.permission.ACCESS_COARSE_LOCATION)~\n~AddPermission(android.permission.ACCESS_BACKGROUND_LOCATION)~\n~AddPermission(android.permission.FOREGROUND_SERVICE)~\n~AddPermission(android.permission.FOREGROUND_SERVICE_LOCATION)~\n~AddPermission(android.permission.WAKE_LOCK)~\n~~\n~' Configuración del servicio~\n~SetServiceAttribute(gpsservice, android:foregroundServiceType, "location")~\n~~\n~' Google Play Services (NUEVO - AGREGA ESTO)~\n~AddApplicationText(~\n~<meta-data~\n~    android:name="com.google.android.gms.version"~\n~    android:value="@integer/google_play_services_version" />~\n~)~\n~~\n~' Atributos de la aplicación~\n~SetApplicationAttribute(android:icon, "@drawable/icon")~\n~SetApplicationAttribute(android:label, "$LABEL$")~\n~CreateResourceFromFile(Macro, Themes.LightTheme)
+Module1=|relative|..\B4XMainPage
+Module2=Game
+Module3=GPS
+Module4=GPSService
+Module5=Rutinas
+Module6=Starter
+NumberOfFiles=1
+NumberOfLibraries=71
+NumberOfModules=6
+Version=13.4
+@EndOfDesignText@
+#Region  Project Attributes 
+	#ApplicationLabel: Calendarizacion GPS
+	#VersionCode: 1
+	#VersionName: 
+	'SupportedOrientations possible values: unspecified, landscape or portrait.
+	#SupportedOrientations: portrait    
+	#CanInstallToExternalStorage: False
+	#BridgeLogger: True 
+	#AdditionalJar: com.android.support:support-v4
+	#AdditionalJar: com.google.android.gms:play-services-location
+#End Region
+
+#Region  Activity Attributes 
+	#FullScreen: False
+	#IncludeTitle: True
+#End Region
+
+'#BridgeLogger: True
+
+Sub Process_Globals
+	Public ActionBarHomeClicked As Boolean
+	Public Provider As FileProvider
+	
+End Sub
+
+Sub Globals
+
+End Sub
+
+Sub Activity_Create(FirstTime As Boolean)
+	Dim pm As B4XPagesManager
+	pm.Initialize(Activity)
+	Provider.Initialize
+End Sub
+
+'Template version: B4A-1.01
+#Region Delegates
+
+Sub Activity_ActionBarHomeClick
+	ActionBarHomeClicked = True
+	B4XPages.Delegate.Activity_ActionBarHomeClick
+	ActionBarHomeClicked = False
+End Sub
+
+Sub Activity_KeyPress (KeyCode As Int) As Boolean
+	Return B4XPages.Delegate.Activity_KeyPress(KeyCode)
+End Sub
+
+Sub Activity_Resume
+	B4XPages.Delegate.Activity_Resume
+	StartServiceAt(GPSService, DateTime.Now + 1000, False)
+End Sub
+
+Sub Activity_Pause (UserClosed As Boolean)
+	B4XPages.Delegate.Activity_Pause
+End Sub
+
+Sub Activity_PermissionResult (Permission As String, Result As Boolean)
+	B4XPages.Delegate.Activity_PermissionResult(Permission, Result)
+End Sub
+
+Sub Create_Menu (Menu As Object)
+	B4XPages.Delegate.Create_Menu(Menu)
+End Sub
+
+#if Java
+public boolean _onCreateOptionsMenu(android.view.Menu menu) {
+	 processBA.raiseEvent(null, "create_menu", menu);
+	 return true;
+	
+}
+#End If
+#End Region
+
+'Program code should go into B4XMainPage and other pages.
